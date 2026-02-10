@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typisch Roleplay — Wetboek</title>
+  <meta name="description" content="Het officiële wetboek en de regels van Typisch Roleplay (FiveM). Medium-streng, duidelijk en fair." />
+  <style>
+    :root{
+      --bg: #0b0f17;
+      --panel: #10192b;
+      --panel-2:#0f1626;
+      --text: #eaf0ff;
+      --muted:#a9b6d6;
+      --brand:#7aa7ff;
+      --brand-2:#7affd6;
+      --danger:#ff6b6b;
+      --ok:#6bff95;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius2: 22px;
+      --max: 1120px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1000px 700px at 15% -10%, rgba(122,167,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, rgba(122,255,214,.16), transparent 55%),
+        linear-gradient(180deg, #070a10, var(--bg));
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px;}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,23,.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .bar{
+      display:flex; align-items:center; gap:16px;
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 24px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(122,167,255,.95), rgba(122,255,214,.85));
+      box-shadow: var(--shadow);
+      flex:0 0 auto;
+    }
+    .title{
+      display:flex; flex-direction:column; gap:2px;
+      min-width: 180px;
+    }
+    .title strong{font-size:14px; letter-spacing:.3px}
+    .title span{font-size:12px; color:var(--muted)}
+    nav{
+      margin-left:auto;
+      display:flex; flex-wrap:wrap; gap:8px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    .chip{
+      text-decoration:none;
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius: 999px;
+      transition: .15s ease;
+      cursor:pointer;
+    }
+    .chip:hover{color:var(--text); border-color: rgba(122,167,255,.35)}
+    .chip.primary{
+      color:#081023;
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(122,167,255,.95), rgba(122,255,214,.85));
+      font-weight:700;
+    }
+    .hero{
+      padding: 26px 0 8px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(16,25,43,.95), rgba(15,22,38,.92));
+      border:1px solid var(--border);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    h1{
+      margin:0 0 8px;
+      font-size:28px;
+      line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .lead{color:var(--muted); margin:0 0 14px; font-size:14px; line-height:1.55}
+    .badges{
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .badge{
+      font-size:12px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+      padding:7px 10px;
+      border-radius:999px;
+    }
+    .badge b{color:var(--text)}
+    .notice{
+      border-left: 4px solid rgba(122,167,255,.75);
+      padding:10px 12px;
+      background: rgba(122,167,255,.08);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .meta{
+      display:flex; flex-direction:column; gap:10px;
+      justify-content:space-between;
+    }
+    .meta .row{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-size:13px;
+      font-weight:650;
+      cursor:pointer;
+      transition:.15s ease;
+      user-select:none;
+    }
+    .btn:hover{border-color: rgba(122,167,255,.35)}
+    .btn.primary{
+      border:none;
+      color:#081023;
+      background: linear-gradient(135deg, rgba(122,167,255,.95), rgba(122,255,214,.85));
+    }
+    .btn.danger{
+      border: 1px solid rgba(255,107,107,.45);
+      background: rgba(255,107,107,.10);
+      color: #ffd1d1;
+    }
+    .search{
+      margin-top: 14px;
+      display:flex; gap:10px; align-items:center;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+    .search input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-size:14px;
+    }
+    .search input::placeholder{color: rgba(169,182,214,.7)}
+    .hint{font-size:12px; color:var(--muted); margin-top:10px}
+    main{padding: 10px 0 60px;}
+    .sections{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top: 10px;
+    }
+    .section-head{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:12px;
+      margin-bottom: 10px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .section-head p{
+      margin:2px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    details.rule{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.02);
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:14px 14px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    summary::-webkit-details-marker{display:none}
+    .tag{
+      font-family: var(--mono);
+      font-size:12px;
+      padding:4px 7px;
+      border-radius: 10px;
+      border:1px solid var(--border);
+      color: var(--muted);
+      background: rgba(255,255,255,.03);
+      flex:0 0 auto;
+      margin-top:2px;
+    }
+    .tag.ok{border-color: rgba(107,255,149,.35); color: rgba(107,255,149,.9); background: rgba(107,255,149,.08)}
+    .tag.warn{border-color: rgba(255,214,107,.35); color: rgba(255,214,107,.9); background: rgba(255,214,107,.08)}
+    .tag.bad{border-color: rgba(255,107,107,.45); color: rgba(255,107,107,.95); background: rgba(255,107,107,.10)}
+    .rule-title{
+      font-weight:750;
+      font-size:14px;
+      line-height:1.35;
+    }
+    .rule-body{
+      padding: 0 14px 14px 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .rule-body ul{margin:10px 0 0; padding-left:18px}
+    .rule-body li{margin:6px 0}
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .mini{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height:1.55;
+    }
+    footer{
+      border-top:1px solid var(--border);
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    code.inline{
+      font-family: var(--mono);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 12px;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      nav{justify-content:flex-start; margin-left:0}
+      .title{min-width:auto}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="bar">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="title">
+        <strong>Typisch Roleplay</strong>
+        <span>Wetboek • medium-streng • FiveM</span>
+      </div>
+      <nav>
+        <a class="chip" href="#regels">Regels</a>
+        <a class="chip" href="#sancties">Sancties</a>
+        <a class="chip" href="#contact">Contact</a>
+        <!-- Vervang de # door je echte Discord invite -->
+        <a class="chip primary" href="#" id="discordBtn">Join Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card">
+          <h1>Wetboek van Typisch Roleplay</h1>
+          <p class="lead">
+            Dit wetboek is bedoeld om roleplay <b>eerlijk, realistisch en leuk</b> te houden.
+            We handhaven <b>medium streng</b>: duidelijke regels, ruimte voor fouten, maar geen ruimte voor misbruik.
+          </p>
+
+          <div class="badges">
+            <div class="badge"><b>Mic verplicht</b> • duidelijke communicatie</div>
+            <div class="badge"><b>Geen RDM/VDM</b> • RP-reden nodig</div>
+            <div class="badge"><b>Geen meta/powergame</b> • fair play</div>
+            <div class="badge"><b>Staff via tickets</b> • geen discussies in RP</div>
+          </div>
+
+          <div class="notice">
+            Tip: gebruik de zoekbalk hieronder om snel regels te vinden (bijv. “metagaming”, “gijzelaar”, “VDM”).
+          </div>
+
+          <div class="search" aria-label="Regels zoeken">
+            <input id="searchInput" type="search" placeholder="Zoek in regels… (bijv. RDM, NVOL, overval, safezone)" />
+            <button class="btn" id="clearBtn" type="button">Wissen</button>
+          </div>
+          <div class="hint">Laatst bijgewerkt: <span id="lastUpdated"></span> • Versie: <code class="inline">v1.0</code></div>
+        </div>
+
+        <div class="card meta">
+          <div>
+            <div class="section-head">
+              <div>
+                <h2>Snelle links</h2>
+                <p>Handig voor nieuwe spelers en staff.</p>
+              </div>
+            </div>
+
+            <div class="row">
+              <a class="btn primary" href="#beginnen">Start hier</a>
+              <a class="btn" href="#basisrp">RP-basis</a>
+              <a class="btn danger" href="#cheats">Cheats & exploits</a>
+              <a class="btn" href="#overvallen">Overvallen</a>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini">
+                <b>Medium-streng betekent:</b><br/>
+                waarschuwing waar passend, maar direct hard bij herhaald of bewust misbruik.
+              </div>
+              <div class="mini">
+                <b>Belangrijk:</b><br/>
+                staffzaken via tickets. In RP blijven we in karakter.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="row">
+              <button class="btn" id="openAllBtn" type="button">Alles open</button>
+              <button class="btn" id="closeAllBtn" type="button">Alles dicht</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="regels">
+      <div class="sections">
+
+        <!-- START HIER -->
+        <section class="card" id="beginnen">
+          <div class="section-head">
+            <div>
+              <h2>Start hier</h2>
+              <p>Als je nieuw bent: lees dit eerst. Het voorkomt 90% van de problemen.</p>
+            </div>
+          </div>
+
+          <details class="rule" data-keywords="respect gedrag toxiciteit discriminatie ooc">
+            <summary>
+              <span class="tag ok">ALG-01</span>
+              <span class="rule-title">Respect & gedrag (OOC)</span>
+            </summary>
+            <div class="rule-body">
+              Behandel anderen normaal. Geen discriminatie, bedreigingen, doxing, haatdragende taal of doelbewuste provocatie.
+              Dit geldt in-game, Discord en alle aan Typisch Roleplay gelinkte kanalen.
+              <ul>
+                <li>Probleem met iemand? Maak een ticket, geen publieke ruzie.</li>
+                <li>Provoceren “voor de grap” telt ook als verstorend gedrag.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="microfoon mic verplicht voice soundboard muziek">
+            <summary>
+              <span class="tag ok">ALG-02</span>
+              <span class="rule-title">Microfoon verplicht</span>
+            </summary>
+            <div class="rule-body">
+              Een werkende microfoon is verplicht. Communicatie is de basis van RP.
+              <ul>
+                <li>Geen soundboard-spam, earrape of muziek in voice.</li>
+                <li>Push-to-talk is sterk aangeraden.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" id="cheats" data-keywords="cheats exploit bug abuse mod menu macro autoclicker">
+            <summary>
+              <span class="tag bad">ALG-03</span>
+              <span class="rule-title">Cheats, exploits & bug abuse</span>
+            </summary>
+            <div class="rule-body">
+              Cheats, modmenu’s, macros/autoclickers en het misbruiken van bugs is verboden.
+              <ul>
+                <li>Vind je een bug? Meld het bij staff en gebruik het niet voor voordeel.</li>
+                <li>Bewust misbruik kan leiden tot een (tijdelijke of permanente) ban.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="staff respect tickets report discussie">
+            <summary>
+              <span class="tag warn">ALG-04</span>
+              <span class="rule-title">Staff & tickets</span>
+            </summary>
+            <div class="rule-body">
+              Discussies over straffen, reports of staffbeslissingen doe je via tickets.
+              In-game houden we RP schoon: geen staffzaken in openbare chat/voice.
+            </div>
+          </details>
+        </section>
+
+        <!-- ROLEPLAY BASIS -->
+        <section class="card" id="basisrp">
+          <div class="section-head">
+            <div>
+              <h2>Roleplay basis</h2>
+              <p>De kernregels die bepalen of je server “goed RP” voelt.</p>
+            </div>
+          </div>
+
+          <details class="rule" data-keywords="realistische rp troll failrp">
+            <summary>
+              <span class="tag ok">RP-01</span>
+              <span class="rule-title">Realistische roleplay (geen failRP)</span>
+            </summary>
+            <div class="rule-body">
+              Speel je karakter alsof het een echte persoon is met logica, emoties en gevolgen.
+              Trollgedrag, overdreven “GTA-chaos” of bewust onrealistisch handelen is niet toegestaan.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="rdm random deathmatch schieten zonder reden">
+            <summary>
+              <span class="tag bad">RP-02</span>
+              <span class="rule-title">RDM (Random Deathmatch)</span>
+            </summary>
+            <div class="rule-body">
+              Iemand aanvallen of doden zonder duidelijke roleplay-aanleiding is verboden.
+              <ul>
+                <li>“Hij keek raar” is geen RP-reden.</li>
+                <li>Er moet een logisch conflict, opbouw of directe dreiging zijn.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="vdm vehicle deathmatch auto als wapen rammen">
+            <summary>
+              <span class="tag bad">RP-03</span>
+              <span class="rule-title">VDM (Vehicle Deathmatch)</span>
+            </summary>
+            <div class="rule-body">
+              Voertuigen als wapen gebruiken (opzettelijk rammen/overrijden) is verboden,
+              tenzij er een zeer duidelijke RP-context is waarbij dit logisch én proportioneel is.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="metagaming meta discord stream informatie buiten game">
+            <summary>
+              <span class="tag bad">RP-04</span>
+              <span class="rule-title">Metagaming</span>
+            </summary>
+            <div class="rule-body">
+              Informatie van buiten de game gebruiken in roleplay is niet toegestaan.
+              <ul>
+                <li>Geen Discord/streams/DM’s gebruiken als “in-game kennis”.</li>
+                <li>Geen streamsnipen of “vrienden laten kijken”.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="powergaming forceren geen kans reageren /me /do">
+            <summary>
+              <span class="tag warn">RP-05</span>
+              <span class="rule-title">Powergaming</span>
+            </summary>
+            <div class="rule-body">
+              Je mag geen acties forceren waarbij de ander geen realistische kans krijgt om te reageren.
+              Voorbeelden: “ik pak je sleutel uit je zak” zonder interactie, of iemand direct vastbinden zonder ruimte.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="nvol value of life leven is belangrijk onder schot meewerken">
+            <summary>
+              <span class="tag warn">RP-06</span>
+              <span class="rule-title">Value of Life (NVOL)</span>
+            </summary>
+            <div class="rule-body">
+              Je karakter beschermt zijn/haar leven. Onder schot of in duidelijke dreiging? Dan speel je angst en werk je mee.
+              “Held spelen” zonder reden kan als NVOL worden gezien.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="new life rule nlr dood respawn vergeten scenario">
+            <summary>
+              <span class="tag warn">RP-07</span>
+              <span class="rule-title">New Life Rule (NLR)</span>
+            </summary>
+            <div class="rule-body">
+              Overlijd je in een scenario? Dan vergeet je de details van dat scenario (personen, locatie, aanleiding)
+              totdat je RP-logisch weer informatie krijgt.
+            </div>
+          </details>
+        </section>
+
+        <!-- CRIMINALITEIT -->
+        <section class="card" id="overvallen">
+          <div class="section-head">
+            <div>
+              <h2>Criminaliteit</h2>
+              <p>Criminele RP is toegestaan, zolang het logisch, proportioneel en met interactie gebeurt.</p>
+            </div>
+          </div>
+
+          <details class="rule" data-keywords="overval robbery winkel bank pinnen roleplay opbouw">
+            <summary>
+              <span class="tag warn">CRIM-01</span>
+              <span class="rule-title">Overvallen met opbouw</span>
+            </summary>
+            <div class="rule-body">
+              Overvallen moeten roleplay bevatten: communicatie, doelen, en een duidelijke aanleiding.
+              Direct schieten of “speedrun overvallen” zonder interactie is niet toegestaan.
+              <ul>
+                <li>Wees proportioneel: kleine buit = kleine escalatie.</li>
+                <li>Laat ruimte voor onderhandeling en keuzes.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="gijzelaar hostage kidnapping random">
+            <summary>
+              <span class="tag warn">CRIM-02</span>
+              <span class="rule-title">Gijzelaars & ontvoeringen</span>
+            </summary>
+            <div class="rule-body">
+              Gijzelaars nemen kan, maar niet willekeurig “voor content”.
+              Er moet een scenario-reden zijn en het moet speelbaar blijven.
+              <ul>
+                <li>Gijzelaar behandelen met RP (niet constant slaan/vernederen).</li>
+                <li>Geef een uitweg: onderhandeling, ruil, ontsnapping.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="wapens guns messen dreigen proportioneel">
+            <summary>
+              <span class="tag bad">CRIM-03</span>
+              <span class="rule-title">Wapengebruik = laatste stap</span>
+            </summary>
+            <div class="rule-body">
+              Een wapen trekken of gebruiken is een zware escalatie. Doe dit alleen als het RP-logisch is.
+              “Ik trek meteen een gun” zonder aanleiding past niet bij medium-serieuze RP.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="gangs turf wars afspraken conflict">
+            <summary>
+              <span class="tag warn">CRIM-04</span>
+              <span class="rule-title">Conflicten & (gang)oorlog</span>
+            </summary>
+            <div class="rule-body">
+              Conflicten moeten opbouw hebben. Niet “random shootouts”.
+              Staff kan vragen om context of bewijs van opbouw (bijv. eerdere confrontaties).
+            </div>
+          </details>
+        </section>
+
+        <!-- OVERHEID -->
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2>Overheid & hulpdiensten</h2>
+              <p>Overheidsrollen zijn voor kwaliteit RP. Misbruik schaadt de hele server.</p>
+            </div>
+          </div>
+
+          <details class="rule" data-keywords="politie ems respect ambtenaar overheid roleplay">
+            <summary>
+              <span class="tag ok">GOV-01</span>
+              <span class="rule-title">Respecteer overheid in RP</span>
+            </summary>
+            <div class="rule-body">
+              Je hoeft niet “lief” te zijn, maar wel roleplaybaar. Onnodig griefen of frustreren van politie/EMS
+              zonder scenario is niet toegestaan.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="corruptie corrupt politie toestemming staff">
+            <summary>
+              <span class="tag warn">GOV-02</span>
+              <span class="rule-title">Corruptie alleen met toestemming</span>
+            </summary>
+            <div class="rule-body">
+              Corruptie (bij overheid) kan alleen als dit expliciet is toegestaan binnen jullie beleid/whitelistregels
+              en met staffafspraken. Anders ontstaat er snelle chaos.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="misbruik overheidspowers items spawn">
+            <summary>
+              <span class="tag bad">GOV-03</span>
+              <span class="rule-title">Geen misbruik van overheidsmiddelen</span>
+            </summary>
+            <div class="rule-body">
+              Overheidsmiddelen zijn geen “voordeel”. Misbruik (bijv. informatie, voertuigen, items, macht) kan leiden tot ontslag en ban.
+            </div>
+          </details>
+        </section>
+
+        <!-- VOERTUIGEN -->
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2>Voertuigen & realisme</h2>
+              <p>Rijden bepaalt sfeer. Als iedereen stunt, is je RP meteen kapot.</p>
+            </div>
+          </div>
+
+          <details class="rule" data-keywords="realisme rijden verkeersregels gta style racen">
+            <summary>
+              <span class="tag ok">VEH-01</span>
+              <span class="rule-title">Realistisch rijgedrag</span>
+            </summary>
+            <div class="rule-body">
+              Rijd alsof je leven, boetes en schade echt zijn. Vermijd onrealistische stunts, constant spookrijden,
+              en roekeloos “GTA-rijden” zonder RP-reden.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="offroad terrein auto type">
+            <summary>
+              <span class="tag warn">VEH-02</span>
+              <span class="rule-title">Offroad = logisch voertuig</span>
+            </summary>
+            <div class="rule-body">
+              Offroad rijden kan alleen als het voertuig daarvoor bedoeld is en de situatie het logisch maakt.
+              Supercars over bergen jagen is niet de bedoeling.
+            </div>
+          </details>
+        </section>
+
+        <!-- ECONOMIE -->
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2>Economie & handel</h2>
+              <p>Houd de economie fair. RMT en scammen buiten RP breekt servers.</p>
+            </div>
+          </div>
+
+          <details class="rule" data-keywords="rmt echt geld verkopen kopen items auto accounts">
+            <summary>
+              <span class="tag bad">ECO-01</span>
+              <span class="rule-title">Geen RMT (echt geld)</span>
+            </summary>
+            <div class="rule-body">
+              Het verkopen of kopen van in-game spullen, accounts of voordelen voor echt geld is verboden.
+              Dit leidt vrijwel altijd tot (perma) bans.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="scam ooc oplichting discord">
+            <summary>
+              <span class="tag warn">ECO-02</span>
+              <span class="rule-title">Geen OOC scams</span>
+            </summary>
+            <div class="rule-body">
+              In-character oplichting kan (als jullie dit toestaan), maar OOC scams (Discord, betaalverzoeken, accounts) zijn verboden.
+            </div>
+          </details>
+        </section>
+
+        <!-- SANCTIES -->
+        <section class="card" id="sancties">
+          <div class="section-head">
+            <div>
+              <h2>Sancties & handhaving</h2>
+              <p>We hanteren een ladder: uitleg → waarschuwing → tijdelijke straf → permanent (bij zware of herhaalde overtredingen).</p>
+            </div>
+          </div>
+
+          <details class="rule" data-keywords="waarschuwing kick ban ladder sancties">
+            <summary>
+              <span class="tag warn">SANC-01</span>
+              <span class="rule-title">Sanctieladder (medium)</span>
+            </summary>
+            <div class="rule-body">
+              We kijken naar intentie en historie. Een oprechte fout wordt anders behandeld dan bewust misbruik.
+              <ul>
+                <li><b>Klein & onbedoeld:</b> uitleg / waarschuwing.</li>
+                <li><b>Herhaling:</b> tijdelijke ban of restricties.</li>
+                <li><b>Zwaar:</b> direct (tijdelijk/permanent), bijvoorbeeld cheats, bug abuse, ernstige toxiciteit.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="bewijs clips opnemen shadowplay medal">
+            <summary>
+              <span class="tag ok">SANC-02</span>
+              <span class="rule-title">Bewijs & reports</span>
+            </summary>
+            <div class="rule-body">
+              Als je iets meldt, helpt videobewijs enorm. Gebruik bijv. clipsoftware.
+              Staff beslist op basis van beschikbare informatie.
+            </div>
+          </details>
+
+          <details class="rule" data-keywords="appeal unban bezwaar ticket">
+            <summary>
+              <span class="tag ok">SANC-03</span>
+              <span class="rule-title">Bezwaar / appeal</span>
+            </summary>
+            <div class="rule-body">
+              Denk je dat er een fout is gemaakt? Maak een ticket en leg het rustig uit.
+              Respectvolle communicatie verhoogt je kans op een eerlijke herbeoordeling.
+            </div>
+          </details>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="card" id="contact">
+          <div class="section-head">
+            <div>
+              <h2>Contact</h2>
+              <p>Vervang de placeholders hieronder met jullie echte links.</p>
+            </div>
+          </div>
+
+          <div class="rule-body">
+            <ul>
+              <li>Discord: <code class="inline">https://discord.gg/JOUW-INVITE</code></li>
+              <li>Server IP / connect: <code class="inline">cfx.re/join/xxxxxx</code></li>
+              <li>Support: maak een ticket in Discord</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="wrap">
+      <div>
+        © <span id="year"></span> Typisch Roleplay • Wetboek v1.0 •
+        <span style="color:rgba(169,182,214,.9)">Zet je eigen logo/kleuren erin voor branding.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set dates
+    const d = new Date();
+    document.getElementById('year').textContent = d.getFullYear();
+    document.getElementById('lastUpdated').textContent = d.toLocaleDateString('nl-NL', { year:'numeric', month:'long', day:'numeric' });
+
+    // Live search filter
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const rules = Array.from(document.querySelectorAll('details.rule'));
+
+    function normalize(s){ return (s || "").toLowerCase().trim(); }
+
+    function applyFilter() {
+      const q = normalize(searchInput.value);
+      let visible = 0;
+
+      rules.forEach(r => {
+        const text = normalize(r.textContent);
+        const kw = normalize(r.getAttribute('data-keywords'));
+        const match = !q || text.includes(q) || kw.includes(q);
+        r.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+
+      // If user is searching, open matches for convenience
+      if (normalize(searchInput.value)) {
+        rules.forEach(r => {
+          if (r.style.display !== "none") r.open = true;
+        });
+      }
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = "";
+      applyFilter();
+      // Close all afterwards
+      rules.forEach(r => r.open = false);
+      searchInput.focus();
+    });
+
+    // Open/close all
+    document.getElementById('openAllBtn').addEventListener('click', () => rules.forEach(r => r.open = true));
+    document.getElementById('closeAllBtn').addEventListener('click', () => rules.forEach(r => r.open = false));
+
+    // Discord button placeholder
+    document.getElementById('discordBtn').addEventListener('click', (e) => {
+      // Vervang dit met jullie echte Discord invite
+      const invite = "https://discord.gg/JOUW-INVITE";
+      if (invite.includes("JOUW-INVITE")) {
+        e.preventDefault();
+        alert("Vervang eerst de Discord invite in de code (zoek op JOUW-INVITE).");
+      }
+    });
+  </script>
+</body>
+</html>
